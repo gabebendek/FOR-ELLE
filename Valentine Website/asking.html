@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Asking Questions</title>
+
+    <style>
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: Arial, sans-serif;
+        background: #0968e6;
+        display: flex;
+        height: 100vh;
+        justify-content: center;
+        align-items: center;
+      }
+
+      .quiz-box {
+        background: rgb(4, 55, 133);
+        padding: 30px;
+        width: 320px;
+        border-radius: 12px;
+        text-align: center;
+        box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        font-weight: 600;
+        margin-bottom: 20px;
+      }
+
+      input {
+        width: 90%;
+        padding: 10px;
+        border: 2px solid #ddd;
+        border-radius: 8px;
+        font-size: 14px;
+        outline: none;
+        margin-bottom: 20px;
+      }
+
+      input:focus {
+        border-color: #333;
+      }
+
+      button {
+        background: #111;
+        color: white;
+        border: none;
+        width: 100%;
+        padding: 12px;
+        font-size: 15px;
+        border-radius: 8px;
+        cursor: pointer;
+        transition: 0.2s;
+      }
+
+      button:hover {
+        background: #333;
+      }
+
+      .message {
+        margin-top: 15px;
+        color: red;
+        height: 20px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="quiz-box">
+      <h2 id="question">Loading question...</h2>
+
+      <input type="text" id="answerInput" placeholder="Type your answer..." />
+
+      <button onclick="checkAnswer()">Submit</button>
+
+      <div class="message" id="message"></div>
+    </div>
+
+    <script>
+      const quiz = [
+        {
+          q: "When is your birthday? write it in this format: Month/Day/Year",
+          a: "August/31/2007",
+        },
+        { q: "What is your favorite color?", a: "Blue" },
+        { q: "What instrument do you play?", a: "Acoustic Guitar" },
+        { q: "What is the name of your university?", a: "San Pedro College" },
+        { q: "Are you sure you're El?", a: "Yes" },
+        { q: "Are you really sure?", a: "Yes" },
+        { q: "Are you single? Yes or No", a: "No" },
+        { q: "What is our call sign?", a: "Lovie" },
+        { q: "What is the nickname of Hans Estrera", a: "Hansel" },
+        { q: "Are you free sa May to June?", a: "Yes" },
+      ];
+
+      let index = 0;
+
+      const questionEl = document.getElementById("question");
+      const inputEl = document.getElementById("answerInput");
+      const msgEl = document.getElementById("message");
+
+      function loadQuestion() {
+        questionEl.textContent = quiz[index].q;
+        inputEl.value = "";
+        msgEl.textContent = "";
+      }
+
+      loadQuestion();
+
+      function checkAnswer() {
+        let userAnswer = inputEl.value.trim().toLowerCase();
+        let correctAnswer = quiz[index].a.toLowerCase();
+
+        if (userAnswer === correctAnswer) {
+          index++;
+
+          if (index < quiz.length) {
+            loadQuestion();
+          } else {
+            questionEl.textContent = "You finished all questions!";
+            inputEl.style.display = "none";
+            document.querySelector("button").style.display = "none";
+            msgEl.textContent = "";
+
+            // ⭐ 5-second delay then redirect
+            setTimeout(() => {
+              window.location.href = "asks.html"; // change filename here
+            }, 5000);
+          }
+        } else {
+          msgEl.textContent = "Incorrect. Try again.";
+        }
+      }
+    </script>
+  </body>
+</html>
